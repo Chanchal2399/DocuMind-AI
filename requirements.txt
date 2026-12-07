@@ -1,8 +1,8 @@
 
-# streamlit
-# pypdf
-# sentence-transformers
-# faiss-cpu
-# numpy
-# groq
-# python-dotenv 
+streamlit
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+groq
+python-dotenv
