@@ -114,16 +114,28 @@ def retrieve_chunks(question, chunks, index, top_k=3):
 
 
 
+
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
 api_key = os.getenv("GROQ_API_KEY")
-print("API Key Loaded:", bool(api_key))
+
+if not api_key:
+    try:
+        import streamlit as st
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = None
+
+if not api_key:
+    raise ValueError("GROQ_API_KEY not found. Please configure it.")
 
 from groq import Groq
 
 client = Groq(api_key=api_key)
+
 
 
 
